@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Brito Consulting Group | IT & Security Consulting</title>
+  <meta name="description" content="Brito Consulting Group provides IT support, Microsoft 365, cybersecurity, and data recovery services for small businesses and busy professionals." />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:#121b2f;
+      --muted:#8ea0c6;
+      --text:#eaf0ff;
+      --accent:#5dd6ff;
+      --accent2:#7c5cff;
+      --border:rgba(255,255,255,.08);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --max: 1080px;
+      --pad: 22px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--font);
+      color:var(--text);
+      background:
+        radial-gradient(1000px 600px at 20% -10%, rgba(124,92,255,.35), transparent 60%),
+        radial-gradient(900px 700px at 90% 10%, rgba(93,214,255,.25), transparent 60%),
+        linear-gradient(180deg, #070b14, var(--bg));
+      min-height:100vh;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding: 26px 18px 60px;}
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px; padding: 10px 0 26px;
+    }
+    .brand{display:flex; align-items:center; gap:12px;}
+    .logo{
+      width:42px; height:42px; border-radius:14px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      box-shadow: 0 8px 20px rgba(124,92,255,.25);
+      display:grid; place-items:center;
+      font-weight:800; letter-spacing:.5px;
+    }
+    .brand h1{font-size:16px; margin:0; line-height:1.1}
+    .brand p{margin:2px 0 0; color:var(--muted); font-size:12px}
+    .navlinks{display:flex; gap:14px; flex-wrap:wrap; justify-content:flex-end}
+    .navlinks a{color:var(--muted); font-size:13px; padding:10px 12px; border-radius:12px}
+    .navlinks a:hover{background:rgba(255,255,255,.05); color:var(--text)}
+    .hero{
+      display:grid; grid-template-columns: 1.2fr .8fr;
+      gap:18px; align-items:stretch;
+    }
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr}
+      .nav{flex-direction:column; align-items:flex-start}
+      .navlinks{justify-content:flex-start}
+    }
+    .card{
+      background:rgba(18,27,47,.8);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding: clamp(18px, 3vw, 28px);
+      backdrop-filter: blur(10px);
+    }
+    .headline{
+      font-size: clamp(28px, 4vw, 44px);
+      margin: 0 0 10px;
+      letter-spacing:-.02em;
+    }
+    .subhead{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size: clamp(14px, 1.7vw, 16px);
+      line-height:1.55;
+    }
+    .pills{display:flex; flex-wrap:wrap; gap:10px; margin: 16px 0 18px;}
+    .pill{
+      font-size:12px; color:rgba(234,240,255,.9);
+      padding:9px 12px; border-radius:999px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.03);
+    }
+    .ctaRow{display:flex; gap:12px; flex-wrap:wrap; margin-top: 8px;}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px; padding: 12px 14px; border-radius:14px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.04);
+      color:var(--text); font-weight:650;
+      transition: transform .08s ease, background .15s ease;
+      min-width: 180px;
+    }
+    .btn:hover{background:rgba(255,255,255,.07); transform: translateY(-1px);}
+    .btn.primary{
+      border: 1px solid rgba(93,214,255,.35);
+      background: linear-gradient(135deg, rgba(124,92,255,.35), rgba(93,214,255,.18));
+    }
+    .small{font-size:12px; color:var(--muted); margin-top: 12px;}
+    .side h2{margin:0 0 12px; font-size:16px}
+    .list{display:grid; gap:10px; margin: 0; padding:0; list-style:none;}
+    .list li{
+      display:flex; gap:10px; align-items:flex-start;
+      padding: 12px 12px; border-radius:14px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.03);
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px; margin-top: 6px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      flex: 0 0 auto;
+    }
+    .list b{display:block; font-size:13px; margin-bottom:2px}
+    .list span{display:block; color:var(--muted); font-size:12px; line-height:1.45}
+    .grid3{
+      display:grid; grid-template-columns: repeat(3, 1fr);
+      gap:16px; margin-top: 18px;
+    }
+    @media (max-width: 900px){ .grid3{grid-template-columns:1fr} }
+    .service h3{margin:0 0 6px; font-size:15px}
+    .service p{margin:0; color:var(--muted); font-size:13px; line-height:1.55}
+    .section{
+      margin-top: 18px;
+      display:grid; grid-template-columns: 1fr 1fr;
+      gap:16px;
+    }
+    @media (max-width: 900px){ .section{grid-template-columns:1fr} }
+    .contactBox h2{margin:0 0 10px}
+    .contactLine{
+      display:flex; flex-wrap:wrap; gap:10px;
+      margin-top: 8px;
+    }
+    .tag{
+      padding:10px 12px; border-radius:14px;
+      border:1px solid var(--border);
+      background:rgba(255,255,255,.03);
+      color:rgba(234,240,255,.92);
+      font-size:13px;
+    }
+    .footer{
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 12px;
+      display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    }
+    .divider{height:1px; background:var(--border); margin: 18px 0 12px;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <div class="brand">
+        <div class="logo">BCG</div>
+        <div>
+          <h1>Brito Consulting Group</h1>
+          <p>IT Support • Microsoft 365 • Cybersecurity</p>
+        </div>
+      </div>
+      <nav class="navlinks">
+        <a href="#services">Services</a>
+        <a href="#why">Why Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <section class="card">
+        <h2 class="headline">Professional IT & Security help — without the big-company price tag.</h2>
+        <p class="subhead">
+          Brito Consulting Group helps small businesses and busy professionals keep systems running,
+          secure accounts, and simplify Microsoft 365. Fast response, clear communication, and solutions you can trust.
+        </p>
+
+        <div class="pills">
+          <span class="pill">Microsoft 365 Setup & Hardening</span>
+          <span class="pill">Email Security (SPF/DKIM/DMARC)</span>
+          <span class="pill">Device Cleanup & Performance</span>
+          <span class="pill">Data Recovery & Backups</span>
+          <span class="pill">Remote & On-Site Support (SoCal)</span>
+        </div>
+
+        <div class="ctaRow">
+          <a class="btn primary" href="mailto:julio@britoconsultinggroup.com?subject=Consultation%20Request%20-%20Brito%20Consulting%20Group">
+            Email for a free consult
+          </a>
+          <a class="btn" href="tel:+17145860285">Call: (714) 586-0285</a>
+        </div>
+
+        <p class="small">
+          Response typically within 1 business day. After-hours available for urgent issues.
+        </p>
+
+        <div class="divider"></div>
+
+        <div id="services" class="grid3">
+          <div class="card service">
+            <h3>Microsoft 365 for Business</h3>
+            <p>Domain email setup, mailbox configuration, Teams, OneDrive/SharePoint, and security best practices.</p>
+          </div>
+          <div class="card service">
+            <h3>Cybersecurity Basics</h3>
+            <p>MFA, conditional access (when applicable), device protection, safe sharing, and phishing awareness.</p>
+          </div>
+          <div class="card service">
+            <h3>Support & Projects</h3>
+            <p>PC tune-ups, migrations, backups, Wi-Fi and networking basics, and project-based upgrades.</p>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card side" id="why">
+        <h2>Why work with BCG</h2>
+        <ul class="list">
+          <li>
+            <span class="dot"></span>
+            <div>
+              <b>Clear, business-friendly communication</b>
+              <span>No jargon. You’ll always know what’s happening and why.</span>
+            </div>
+          </li>
+          <li>
+            <span class="dot"></span>
+            <div>
+              <b>Security-first approach</b>
+              <span>We prioritize protecting accounts, data, and devices from day one.</span>
+            </div>
+          </li>
+          <li>
+            <span class="dot"></span>
+            <div>
+              <b>Flexible pricing</b>
+              <span>One-time projects or monthly support — built around your needs.</span>
+            </div>
+          </li>
+          <li>
+            <span class="dot"></span>
+            <div>
+              <b>Built for small business</b>
+              <span>Right-sized solutions that don’t overcomplicate or oversell.</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="divider"></div>
+
+        <h2>Popular quick-start packages</h2>
+        <ul class="list">
+          <li>
+            <span class="dot"></span>
+            <div>
+              <b>Professional Email + Security</b>
+              <span>SPF/DKIM/DMARC, mailbox settings, device sign-in protection.</span>
+            </div>
+          </li>
+          <li>
+            <span class="dot"></span>
+            <div>
+              <b>Business PC Setup</b>
+              <span>Performance cleanup, backup setup, secure browser/password manager baseline.</span>
+            </div>
+          </li>
+          <li>
+            <span class="dot"></span>
+            <div>
+              <b>Small Business IT Checkup</b>
+              <span>Risk review + prioritized action list to improve reliability and security.</span>
+            </div>
+          </li>
+        </ul>
+      </aside>
+    </main>
+
+    <section class="section" id="contact">
+      <div class="card contactBox">
+        <h2>Contact</h2>
+        <p class="subhead" style="margin-bottom:10px;">
+          Tell me what you need help with and I’ll reply with next steps and options.
+        </p>
+        <div class="contactLine">
+          <span class="tag">📧 julio@britoconsultinggroup.com</span>
+          <span class="tag">📞 (714) 586-0285</span>
+          <span class="tag">📍 Southern California</span>
+        </div>
+        <div class="ctaRow" style="margin-top:14px;">
+          <a class="btn primary" href="mailto:julio@britoconsultinggroup.com?subject=New%20Client%20Inquiry%20-%20Brito%20Consulting%20Group&body=Hi%20Julio%2C%0D%0A%0D%0AI%27m%20interested%20in%20help%20with%3A%0D%0A%0D%0A-%20%0D%0A%0D%0ABest%20way%20to%20reach%20me%3A%0D%0A%0D%0AThanks%2C">
+            Send an inquiry email
+          </a>
+          <!-- Optional: swap this link later for Microsoft Bookings/Calendly -->
+          <a class="btn" href="#" onclick="alert('Add your booking link here later (Microsoft Bookings or Calendly).'); return false;">
+            Add booking link later
+          </a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>What to expect</h2>
+        <ul class="list">
+          <li>
+            <span class="dot"></span>
+            <div>
+              <b>Quick discovery</b>
+              <span>We’ll clarify the issue, urgency, and desired outcome.</span>
+            </div>
+          </li>
+          <li>
+            <span class="dot"></span>
+            <div>
+              <b>Simple plan</b>
+              <span>You’ll get a clear scope and price before work begins.</span>
+            </div>
+          </li>
+          <li>
+            <span class="dot"></span>
+            <div>
+              <b>Done + documented</b>
+              <span>When the work is complete, you get a summary and recommendations.</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div>© <span id="y"></span> Brito Consulting Group. All rights reserved.</div>
+      <div>
+        <a href="mailto:julio@britoconsultinggroup.com">Email</a> ·
+        <a href="tel:+17145860285">Call</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
